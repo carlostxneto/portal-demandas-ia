@@ -14,6 +14,9 @@ regras = ClassificadorRegras()
     ("titulo", "descricao", "prioridade", "disciplina"),
     [
         ("Fumaça no painel", "Saindo fumaça do painel elétrico da subestação 2", Prioridade.critica, Disciplina.eletrica),
+        ("transformadores", "Temperatura ou corrente elevada no transformador", Prioridade.media, Disciplina.eletrica),
+        ("moinhos", "Vibração elevada no moinho", Prioridade.media, Disciplina.mecanica),
+        ("britadores", "corrente, potência ou elevada no britador", Prioridade.media, Disciplina.mecanica),
         ("Linha parada", "CLP da linha 1 em falha, linha parada desde 6h", Prioridade.alta, Disciplina.automacao),
         ("Vibração na bomba", "Bomba B-101 com vibração acima do normal no mancal", Prioridade.media, Disciplina.mecanica),
         ("Sugestão de melhoria", "Sugestão: novo dashboard no PIMS para a rede da usina", Prioridade.baixa, Disciplina.ti_ot),
