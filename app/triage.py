@@ -31,7 +31,7 @@ def _normalizar(texto: str) -> str:
 
 PALAVRAS_DISCIPLINA: dict[Disciplina, list[str]] = {
     Disciplina.eletrica: [
-        "transformadores",
+        "transformador",
         "gestao de energia",
         "reles de protecao",
         "motor eletrico",
@@ -44,12 +44,12 @@ PALAVRAS_DISCIPLINA: dict[Disciplina, list[str]] = {
     ],
     Disciplina.automacao: ["clp", "plc", "scada", "supervisorio", "intertravamento", "logica"],
     Disciplina.instrumentacao: [
-        "sensor de temperatura",
+        "sensor",
         "transmissor de vazao",
         "medidor de umidade",
         "calibracao",
         "valvula de controle",
-        "atuadores",
+        "atuador",
     ],
     Disciplina.mecanica: [
         "rolamento",
@@ -60,7 +60,7 @@ PALAVRAS_DISCIPLINA: dict[Disciplina, list[str]] = {
         "mancal",
         "vazamento de oleo",
         "moinhos",
-        "britadores",
+        "britador",
         "correia transportadora",
         "alimentador vibratorio",
     ],
