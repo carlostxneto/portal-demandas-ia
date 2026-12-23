@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app import models
 from app.config import get_settings
 from app.database import Base, engine, get_db
-from app.schemas import DemandaCriar, DemandaLer, Disciplina, Prioridade
+from app.schemas import DemandaCriar, DemandaLer, Disciplina, Prioridade, Status, StatusAtualizar
 from app.triage import Classificador, criar_classificador
 
 
@@ -85,4 +85,30 @@ def obter_demanda(demanda_id: int, db: DbSession):
     demanda = db.get(models.Demanda, demanda_id)
     if demanda is None:
         raise HTTPException(status_code=404, detail="Demanda não encontrada")
+    return demanda
+
+
+# Para onde cada status pode ir. Como um fluxo de ordem de serviço.
+
+TRANSICOES: dict[Status, set[Status]] = {
+    Status.aberta: {Status.em_andamento, Status.cancelada},
+    Status.em_andamento: {Status.concluida, Status.cancelada},
+    Status.cancelada: {Status.aberta},
+    Status.concluida: set(),
+}
+
+
+@app.patch("/demandas/{demanda_id}/status", response_model=DemandaLer)
+def atualizar_status(demanda_id: int, dados: StatusAtualizar, db: DbSession):
+    demanda = db.get(models.Demanda, demanda_id)
+    if demanda is None:
+        raise HTTPException(status_code=404, detail="Demanda não encontrada")
+
+    atual = Status(demanda.status)
+    if dados.status not in TRANSICOES[atual]:
+        raise HTTPException(status_code=409, detail=f"Transição inválida: {atual} -> {dados.status}")
+
+    demanda.status = dados.status.value
+    db.commit()
+    db.refresh(demanda)
     return demanda
