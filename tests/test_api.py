@@ -41,3 +41,53 @@ def test_listar_e_filtrar(client):
 
 def test_obter_inexistente_retorna_404(client):
     assert client.get("/demandas/999").status_code == 404
+
+
+def test_fluxo_de_status(client):
+    id_ = client.post("/demandas", json=DEMANDA).json()["id"]
+
+    r = client.patch(f"/demandas/{id_}/status", json={"status": "em_andamento"})
+    assert r.status_code == 200
+    assert r.json()["status"] == "em_andamento"
+
+    r = client.patch(f"/demandas/{id_}/status", json={"status": "concluida"})
+    assert r.json()["status"] == "concluida"
+
+
+def test_transicao_invalida_retorna_409(client):
+    id_ = client.post("/demandas", json=DEMANDA).json()["id"]
+    r = client.patch(f"/demandas/{id_}/status", json={"status": "concluida"})
+    assert r.status_code == 409
+
+
+def test_status_desconhecido_retorna_422(client):
+    id_ = client.post("/demandas", json=DEMANDA).json()["id"]
+    r = client.patch(f"/demandas/{id_}/status", json={"status": "pausada"})
+    assert r.status_code == 422
+
+
+def test_patch_em_demanda_inexistente_retorna_404(client):
+    r = client.patch("/demandas/999/status", json={"status": "em_andamento"})
+    assert r.status_code == 404
+
+
+def test_cancelar_demanda_aberta(client):
+    id_ = client.post("/demandas", json=DEMANDA).json()["id"]
+    r = client.patch(f"/demandas/{id_}/status", json={"status": "cancelada"})
+    assert r.status_code == 200
+    assert r.json()["status"] == "cancelada"
+
+
+def test_nao_cancela_demanda_concluida(client):
+    id_ = client.post("/demandas", json=DEMANDA).json()["id"]
+    client.patch(f"/demandas/{id_}/status", json={"status": "em_andamento"})
+    client.patch(f"/demandas/{id_}/status", json={"status": "concluida"})
+    r = client.patch(f"/demandas/{id_}/status", json={"status": "cancelada"})
+    assert r.status_code == 409
+
+
+def test_reabrir_demanda_cancelada(client):
+    id_ = client.post("/demandas", json=DEMANDA).json()["id"]
+    client.patch(f"/demandas/{id_}/status", json={"status": "cancelada"})
+    r = client.patch(f"/demandas/{id_}/status", json={"status": "aberta"})
+    assert r.status_code == 200

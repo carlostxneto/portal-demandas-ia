@@ -23,6 +23,17 @@ class Disciplina(StrEnum):
     ti_ot = "ti_ot"
 
 
+class Status(StrEnum):
+    aberta = "aberta"
+    em_andamento = "em_andamento"
+    concluida = "concluida"
+    cancelada = "cancelada"
+
+
+class StatusAtualizar(BaseModel):
+    status: Status
+
+
 class Triagem(BaseModel):
     """Saída estruturada que exigimos do LLM. Se ele fugir do formato, a validação falha."""
 
