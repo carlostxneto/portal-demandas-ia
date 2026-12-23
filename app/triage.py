@@ -33,7 +33,7 @@ PALAVRAS_DISCIPLINA: dict[Disciplina, list[str]] = {
     Disciplina.eletrica: [
         "transformador",
         "gestao de energia",
-        "reles de protecao",
+        "rele de protecao",
         "motor eletrico",
         "disjuntor",
         "painel",
@@ -45,8 +45,8 @@ PALAVRAS_DISCIPLINA: dict[Disciplina, list[str]] = {
     Disciplina.automacao: ["clp", "plc", "scada", "supervisorio", "intertravamento", "logica"],
     Disciplina.instrumentacao: [
         "sensor",
-        "transmissor de vazao",
-        "medidor de umidade",
+        "transmissor",
+        "medidor",
         "calibracao",
         "valvula de controle",
         "atuador",
@@ -59,7 +59,7 @@ PALAVRAS_DISCIPLINA: dict[Disciplina, list[str]] = {
         "bomba",
         "mancal",
         "vazamento de oleo",
-        "moinhos",
+        "moinho",
         "britador",
         "correia transportadora",
         "alimentador vibratorio",

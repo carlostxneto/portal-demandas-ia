@@ -15,12 +15,12 @@ regras = ClassificadorRegras()
     [
         ("Fumaça no painel", "Saindo fumaça do painel elétrico da subestação 2", Prioridade.critica, Disciplina.eletrica),
         ("Transformador aquecendo", "TR-02 do transformador com temperatura alta", Prioridade.media, Disciplina.eletrica),
-        ("moinho em alarme", "Vibração elevada no moinho", Prioridade.media, Disciplina.mecanica),
         ("Britador parado", "Britador primário travou", Prioridade.alta, Disciplina.mecanica),
         ("Linha parada", "CLP da linha 1 em falha, linha parada desde 6h", Prioridade.alta, Disciplina.automacao),
         ("Vibração na bomba", "Bomba B-101 com vibração acima do normal no mancal", Prioridade.media, Disciplina.mecanica),
         ("Sugestão de melhoria", "Sugestão: novo dashboard no PIMS para a rede da usina", Prioridade.baixa, Disciplina.ti_ot),
         ("Sensor de nível com falha", "Sensor de nível do silo oscilando", Prioridade.media, Disciplina.instrumentacao),
+        ("Moinho de bolas", "Moinho com ruído anormal", Prioridade.media, Disciplina.mecanica),
     ],
 )
 def test_regras(titulo, descricao, prioridade, disciplina):
