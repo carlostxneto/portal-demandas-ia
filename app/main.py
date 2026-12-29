@@ -70,6 +70,7 @@ def listar_demandas(
     db: DbSession,
     prioridade: Prioridade | None = None,
     disciplina: Disciplina | None = None,
+    equipamento: str | None = None,
     limite: Annotated[int, Query(ge=1, le=200)] = 50,
 ):
     consulta = select(models.Demanda).order_by(models.Demanda.id.desc()).limit(limite)
@@ -77,6 +78,8 @@ def listar_demandas(
         consulta = consulta.where(models.Demanda.prioridade == prioridade.value)
     if disciplina:
         consulta = consulta.where(models.Demanda.disciplina == disciplina.value)
+    if equipamento:
+        consulta = consulta.where(models.Demanda.equipamento == equipamento)
     return db.scalars(consulta).all()
 
 

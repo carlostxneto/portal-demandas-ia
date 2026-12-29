@@ -17,6 +17,8 @@ class Demanda(Base):
     solicitante: Mapped[str] = mapped_column(String(120))
     area: Mapped[str | None] = mapped_column(String(120), nullable=True)
 
+    equipamento: Mapped[str | None] = mapped_column(String(30), nullable=True, index=True)
+
     # Campos preenchidos pela triagem
     prioridade: Mapped[str] = mapped_column(String(20), index=True)
     disciplina: Mapped[str] = mapped_column(String(30), index=True)

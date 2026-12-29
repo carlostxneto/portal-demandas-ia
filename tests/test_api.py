@@ -3,7 +3,26 @@ DEMANDA = {
     "descricao": "O disjuntor do motor da correia TC-05 desarma a cada 2 horas.",
     "solicitante": "Operação Britagem",
     "area": "Britagem",
+    "equipamento": "TC-05",
 }
+
+
+def test_grava_equipamento(client):
+    r = client.post("/demandas", json=DEMANDA)
+    assert r.status_code == 201
+    assert r.json()["equipamento"] == "TC-05"
+
+
+def test_equipamento_e_opcional(client):
+    sem_tag = {k: v for k, v in DEMANDA.items() if k != "equipamento"}
+    r = client.post("/demandas", json=sem_tag)
+    assert r.status_code == 201
+    assert r.json()["equipamento"] is None
+
+
+def test_equipamento_com_formato_invalido_retorna_422(client):
+    r = client.post("/demandas", json={**DEMANDA, "equipamento": "correia 5"})
+    assert r.status_code == 422
 
 
 def test_health(client):
@@ -91,3 +110,14 @@ def test_reabrir_demanda_cancelada(client):
     client.patch(f"/demandas/{id_}/status", json={"status": "cancelada"})
     r = client.patch(f"/demandas/{id_}/status", json={"status": "aberta"})
     assert r.status_code == 200
+
+
+def test_filtrar_por_equipamento(client):
+    client.post("/demandas", json={**DEMANDA, "equipamento": "TC-05"})
+    client.post("/demandas", json={**DEMANDA, "equipamento": "BB-101"})
+
+    r = client.get("/demandas", params={"equipamento": "TC-05"})
+    assert r.status_code == 200
+    resultado = r.json()
+    assert len(resultado) == 1
+    assert resultado[0]["equipamento"] == "TC-05"
