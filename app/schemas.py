@@ -48,6 +48,12 @@ class DemandaCriar(BaseModel):
     descricao: str = Field(min_length=10, max_length=5000)
     solicitante: str = Field(min_length=2, max_length=120)
     area: str | None = Field(default=None, max_length=120, description="Ex.: Britagem, Laminação")
+    equipamento: str | None = Field(
+        default=None,
+        max_length=30,
+        pattern=r"^[A-Z0-9]+(-[A-Z0-9]+)*$",
+        description="TAG do equipamento. Ex.: TC-05, BB-101A",
+    )
 
 
 class DemandaLer(BaseModel):
@@ -58,6 +64,7 @@ class DemandaLer(BaseModel):
     descricao: str
     solicitante: str
     area: str | None
+    equipamento: str | None
     prioridade: Prioridade
     disciplina: Disciplina
     risco_seguranca: bool
